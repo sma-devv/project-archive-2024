@@ -1,7 +1,9 @@
-[
+]
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.65:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.36:443 --quick-reconnect --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -84,11 +86,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -101,7 +103,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -111,7 +113,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -248,8 +250,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -312,10 +313,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.4:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region DE --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.48:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region DE --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -398,11 +401,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -415,7 +418,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -425,7 +428,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -561,8 +564,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -625,10 +627,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.187:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region FR --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.77:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region FR --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -711,11 +715,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -728,7 +732,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -738,7 +742,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -874,8 +878,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -938,10 +941,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.239:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region NL --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.48:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region NL --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -1024,11 +1029,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -1041,7 +1046,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -1051,7 +1056,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -1187,8 +1192,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -1251,10 +1255,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.197:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region CH --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.35:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region CH --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -1337,11 +1343,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -1354,7 +1360,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -1364,7 +1370,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -1500,8 +1506,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -1564,10 +1569,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.58:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region SE --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.176:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region SE --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -1650,11 +1657,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -1667,7 +1674,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -1677,7 +1684,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -1813,8 +1820,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -1877,10 +1883,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.36:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region GB --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.89:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region GB --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -1963,11 +1971,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -1980,7 +1988,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -1990,7 +1998,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -2126,8 +2134,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
@@ -2190,10 +2197,12 @@
       }
     ]
   }
-},
+}
 {
-  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.199.158:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region US --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
+  "aetherCommand": "aether --bind 127.0.0.1:10820 --protocol masque --scan balanced --ip v4 --masque-sni www.cloudflare.com --h2 --tls-ciphers ALL:!aPSK:!ECDSA+SHA1:!3DES --tls-groups X25519MLKEM768:X25519:P-256:P-384 --tls-sigalgs mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512 --tls-cert-compression brotli --tls-alps new --tls-trust-anchors 44947.2.1:44947.2.6:44947.2.13:44947.2.14:44947.2.15:44947.2.18:44947.2.19:44947.2.20:52580.200109.1.7:52580.200109.1.8:52580.200109.1.9:52580.200109.1.10:52580.200109.1.11:52580.200109.1.12:52580.200109.1.13:52580.200109.1.18:52580.200109.1.19:11129.9.1:11129.9.4:11129.9.5:11129.9.6:11129.9.7:11129.9.8:11129.9.10:11129.9.11:11129.9.12:11129.9.13:11129.9.15 --tls-server-padding 6000 --enable-grease-sigalgs --enable-ech-grease --peer 162.159.198.227:443 --quick-reconnect --psiphon --psiphon-bind 127.0.0.1:10819 --psiphon-mode auto --psiphon-region US --psiphon-server-entries shipped-list --upstream socks5://127.0.0.1:10822",
   "dns": {
+    "disableFallbackIfMatch": true,
+    "enableParallelQuery": false,
     "hosts": {
       "geosite:category-ads-all": "127.0.0.1",
       "domain:googleapis.cn": "googleapis.com",
@@ -2276,11 +2285,11 @@
         "2a02:6b8:0:1::feed:0ff"
       ]
     },
+    "serveStale": false,
     "servers": [
       {
         "address": "fakedns",
         "domains": [
-          "geosite:cn",
           "geosite:private",
           "domain:ir",
           "geosite:category-ir"
@@ -2293,7 +2302,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_1_0"
+        "tag": "domestic-dns"
       },
       {
         "address": "localhost",
@@ -2303,7 +2312,7 @@
         ],
         "finalQuery": true,
         "skipFallback": true,
-        "tag": "domestic-dns_2_0"
+        "tag": "domestic-dns"
       },
       "https://8.8.8.8/dns-query"
     ],
@@ -2439,8 +2448,7 @@
       },
       {
         "inboundTag": [
-          "domestic-dns_1_0",
-          "domestic-dns_2_0"
+          "domestic-dns"
         ],
         "outboundTag": "direct",
         "type": "field"
